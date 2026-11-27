@@ -3,6 +3,18 @@
 RESTful API to manage warehouses ("sedes") and their product inventory.
 Software Architecture practical exam — Team 3, Universidad de Antioquia.
 
+## Live deployment
+
+- API: https://inventory-api-ycnx.onrender.com/api (send `X-API-Version: 1` or `2`)
+- Swagger UI: https://inventory-api-ycnx.onrender.com/swagger-ui.html
+- Health: https://inventory-api-ycnx.onrender.com/actuator/health
+
+The service runs on Render's free plan and sleeps after ~15 minutes without traffic; the first request after that takes about a minute.
+
+## Architecture
+
+![Deployment architecture](diagrams/architecture-deployment.png)
+
 ## Stack
 
 | Concern | Choice |
