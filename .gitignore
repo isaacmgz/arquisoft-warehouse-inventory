@@ -15,4 +15,5 @@ dist/
 
 # Local-only (not part of the public repo)
 docs/
+screenshots/
 .~lock.*#

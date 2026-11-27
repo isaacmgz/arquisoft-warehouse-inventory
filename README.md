@@ -101,5 +101,5 @@ api/                     Spring Boot application
   src/main/resources/db/migration/   Flyway scripts
 docker-compose.yml       local stack (API + Redis)
 render.yaml              Render Blueprint
-screenshots/             execution evidence
+diagrams/                architecture diagram
 ```
