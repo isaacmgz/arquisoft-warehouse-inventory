@@ -1,4 +1,5 @@
-# Local stack: API container + Redis cache. The database is Neon (credentials in .env).
+# Local stack: API + Redis cache + observability (Prometheus, Grafana, Redis Exporter).
+# The database is Neon (credentials in .env).
 services:
   api:
     build:
@@ -17,3 +18,33 @@ services:
     command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
     ports:
       - "6379:6379"
+
+  redis-exporter:
+    image: docker.io/oliver006/redis_exporter:latest
+    environment:
+      REDIS_ADDR: redis://redis:6379
+    depends_on:
+      - redis
+
+  prometheus:
+    image: docker.io/prom/prometheus:v2.53.0
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro,Z
+    ports:
+      - "9090:9090"
+    depends_on:
+      - api
+      - redis-exporter
+
+  grafana:
+    image: docker.io/grafana/grafana:11.1.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro,Z
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro,Z
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
