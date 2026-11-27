@@ -1,0 +1,19 @@
+# Local stack: API container + Redis cache. The database is Neon (credentials in .env).
+services:
+  api:
+    build:
+      context: ./api
+    image: inventory-api:local
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    command: ["redis-server", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"

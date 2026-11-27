@@ -1,0 +1,29 @@
+# Render Blueprint: API (Docker) + Redis-compatible Key Value cache. DB lives in Neon.
+services:
+  - type: web
+    name: inventory-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: inventory-cache
+          property: connectionString
+
+  - type: keyvalue
+    name: inventory-cache
+    plan: free
+    region: virginia
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
